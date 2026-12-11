@@ -99,6 +99,19 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/ibus/ibus/commit/c534999a9dbea2666864250d74e058ecfb46e76f.patch";
       hash = "sha256-1h48hvdrDh2Qh4+SufL147CxlfiwvP/Jv509X0WnbrA=";
     })
+
+    # Fix gnome-shell crashes from a double-freed preedit IBusAttrList
+    # Upstream commits, released in 1.5.35:
+    (fetchpatch {
+      name = "text-own-attr-list.patch";
+      url = "https://github.com/ibus/ibus/commit/5bbe88a1936246185a65f76e58cc85871401e59a.patch";
+      hash = "sha256-KSQjOcWTHLC6t2DCGxkOgxVICZwP4k2JEn7Js0c/Spk=";
+    })
+    (fetchpatch {
+      name = "fix-attr-list-leak.patch";
+      url = "https://github.com/ibus/ibus/commit/1a331e695d84fc6bae8f2d11c52d4776df49647b.patch";
+      hash = "sha256-D0aTNAKQfzx/CFQQbw/Ljc/OG6Mu2FRjXl4nbLj9vcw=";
+    })
   ];
 
   outputs = [
